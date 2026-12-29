@@ -1,0 +1,10 @@
+.nuxt
+.output
+dist
+node_modules
+pnpm-lock.yaml
+.agents
+.hallmark
+design-system
+skills-lock.json
+public

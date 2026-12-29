@@ -1,0 +1,43 @@
+{
+  "name": "nagahss",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "nuxt prepare && eslint .",
+    "lint:fix": "nuxt prepare && eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "hooks:install": "lefthook install"
+  },
+  "dependencies": {
+    "@fontsource/aspekta": "^6.0.0",
+    "@fontsource/fira-mono": "^6.0.0",
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/ui": "^4.13.3",
+    "@nuxtjs/seo": "^6.2.1",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^26.6.12",
+    "@vue/compiler-sfc": "^3.5.48",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.5"
+  }
+}

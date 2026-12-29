@@ -1,0 +1,15 @@
+pre-commit:
+  commands:
+    lint:
+      glob: '*.{js,mjs,cjs,ts,vue}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    format:
+      glob: '*.{js,mjs,cjs,ts,vue,css,json,md}'
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+
+pre-push:
+  commands:
+    typecheck:
+      run: pnpm typecheck

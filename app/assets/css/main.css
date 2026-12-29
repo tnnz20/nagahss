@@ -1,0 +1,487 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme {
+  --color-canvas: #f8f5f0;
+  --color-surface: #ede6dd;
+  --color-surface-light: #fbf9f6;
+  --color-canvas-hover: #ede6dd;
+  --color-ink: #1b1416;
+  --color-ink-light: #3d3336;
+  --color-ink-muted: #5a4f4b;
+  --color-ink-subtle: #9a8f89;
+  --color-accent: #6e1f2f;
+  --color-accent-hover: #581825;
+  --color-accent-soft: #c96c7d;
+
+  --font-sans: 'Aspekta', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --content-max: clamp(1224px, calc(100vw - 200px), 1720px);
+  --space-margin-x: clamp(24px, 9.143px + 3.81vw, 64px);
+  --space-section-y: clamp(96px, 72.23px + 6.095vw, 160px);
+  --space-hero-y: clamp(48px, min(18.29px + 7.619vw, 16vh - 32px), 128px);
+  --ease-manna: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.5, 0, 0.75, 0);
+  --duration-reveal: 900ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    caret-color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+}
+
+.manna-container {
+  width: 100%;
+  max-width: calc(var(--content-max) + var(--space-margin-x) * 2);
+  margin-inline: auto;
+  padding-inline: var(--space-margin-x);
+}
+
+.type-display {
+  font-family: var(--font-sans);
+  font-size: calc(
+    clamp(3.25rem, 2.229rem + 4.19vw, 6rem) + clamp(0rem, (100vw - 1440px) / 30, 1rem)
+  );
+  font-weight: 600;
+  line-height: 0.99;
+  letter-spacing: -0.03em;
+  margin-inline-start: -0.05em;
+}
+
+@media (min-width: 768px) {
+  .type-display {
+    line-height: 0.9;
+  }
+}
+
+.type-h2 {
+  font-family: var(--font-sans);
+  font-size: calc(
+    clamp(2.5rem, 1.757rem + 3.048vw, 4.5rem) + clamp(0rem, (100vw - 1440px) / 40, 0.75rem)
+  );
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-statement {
+  font-family: var(--font-sans);
+  font-size: clamp(1.562rem, 1.214rem + 1.429vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0em;
+}
+
+.type-pullquote {
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 1.143rem + 0.9524vw, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0em;
+}
+
+.type-h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0em;
+}
+
+.type-small {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.7036rem + 0.1905vw, 0.875rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Signature Manna button mechanics */
+.m-btn {
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms var(--ease-manna);
+}
+
+.m-btn:active {
+  transform: scale(0.97);
+}
+
+.m-roll {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  line-height: inherit;
+  height: 1lh;
+}
+
+.m-roll-track {
+  display: block;
+  transition: transform 500ms var(--ease-manna);
+}
+
+.m-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+
+.m-arrow-box {
+  overflow: clip;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+@keyframes m-arrow {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: var(--ease-exit);
+  }
+  45% {
+    transform: translateX(200%);
+  }
+  46% {
+    transform: translateX(-200%);
+    animation-timing-function: var(--ease-manna);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-btn:hover .m-roll-track,
+  .m-btn:focus-visible .m-roll-track {
+    transform: translateY(-100%);
+  }
+
+  .m-btn:hover .m-arrow-svg,
+  .m-btn:focus-visible .m-arrow-svg {
+    animation: m-arrow 600ms forwards;
+  }
+}
+
+/* Hero word rise */
+@keyframes m-word-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.m-word-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.m-word-inner {
+  display: inline-block;
+  animation: m-word-rise 1000ms var(--ease-manna) var(--word-delay, 0ms) both;
+}
+
+/* Identity marquee */
+@keyframes m-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.m-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: m-marquee-left 50s linear infinite;
+}
+
+.m-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* Hero 4-up expanding strip */
+.hero-strip-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-strip-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-ink);
+  opacity: 0.2;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.hero-strip-card-crest::after {
+  display: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .hero-strip-card {
+    flex: 1 1 0%;
+    transition: flex-grow 500ms var(--ease-manna);
+  }
+
+  .hero-strip-card:hover {
+    flex-grow: 1.45;
+  }
+
+  .hero-strip-card:hover::after {
+    opacity: 0;
+  }
+}
+
+/* Progressive scroll reveals (active only when JS sets html.m-motion) */
+html.m-motion [data-reveal='fade'] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-manna) var(--reveal-delay, 0ms),
+    transform var(--duration-reveal) var(--ease-manna) var(--reveal-delay, 0ms);
+}
+
+html.m-motion [data-reveal='fade'][data-revealed] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.m-motion [data-reveal='rule'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-reveal) var(--ease-manna) var(--reveal-delay, 0ms);
+}
+
+html.m-motion [data-reveal='rule'][data-revealed] {
+  transform: scaleX(1);
+}
+
+html.m-motion [data-reveal='image'] {
+  clip-path: inset(12% 0 0 0);
+  transform: scale(1.04);
+  opacity: 0;
+  transition:
+    clip-path var(--duration-reveal) var(--ease-manna) var(--reveal-delay, 0ms),
+    transform var(--duration-reveal) var(--ease-manna) var(--reveal-delay, 0ms),
+    opacity 600ms ease var(--reveal-delay, 0ms);
+}
+
+html.m-motion [data-reveal='image'][data-revealed] {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Services panel transition */
+@keyframes m-panel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.m-panel-enter {
+  animation: m-panel 250ms var(--ease-manna) both;
+}
+
+/* Native FAQ <details> height animation */
+.m-faq-item::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 450ms var(--ease-manna),
+    opacity 300ms ease,
+    content-visibility 450ms allow-discrete;
+}
+
+.m-faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Mobile menu staggered link entrance */
+@keyframes m-menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.m-menu-link {
+  animation: m-menu-drop 450ms var(--ease-manna) var(--menu-delay, 0ms) both;
+}
+
+/* Case link hover underline */
+.m-case-link {
+  position: relative;
+}
+
+.m-case-link-text {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 250ms var(--ease-manna);
+}
+
+.m-case-link:hover .m-case-link-text,
+.m-case-link:focus-visible .m-case-link-text {
+  background-size: 100% 1px;
+}
+
+/* Back to top button */
+.m-back-to-top {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.95);
+  transition:
+    opacity 160ms var(--ease-manna),
+    transform 160ms var(--ease-manna),
+    visibility 0s linear 160ms,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.m-back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 200ms var(--ease-manna),
+    transform 200ms var(--ease-manna),
+    visibility 0s linear 0s,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.m-back-to-top:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-back-to-top:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .m-back-to-top:hover .m-back-to-top-arrow {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .m-marquee-track:not(.is-playing) {
+    animation-play-state: paused;
+  }
+
+  .m-word-inner,
+  .m-panel-enter,
+  .m-menu-link,
+  .m-btn:hover .m-arrow-svg,
+  .m-btn:focus-visible .m-arrow-svg {
+    animation: none !important;
+  }
+
+  html.m-motion [data-reveal='fade'],
+  html.m-motion [data-reveal='rule'],
+  html.m-motion [data-reveal='image'] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .m-btn,
+  .m-roll-track,
+  .m-arrow-box,
+  .hero-strip-card,
+  .hero-strip-card::after,
+  .m-faq-item::details-content,
+  .m-case-link-text,
+  .m-back-to-top,
+  .m-back-to-top.is-visible {
+    transition-duration: 0.01ms !important;
+  }
+
+  .m-back-to-top,
+  .m-back-to-top.is-visible {
+    transform: none;
+  }
+}
